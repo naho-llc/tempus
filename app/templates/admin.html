@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h4 mb-3">Panel de administración</h1>
+<h2 class="h6">Usuarios</h2>
+<table class="table table-sm bg-white">
+  <thead><tr><th>ID</th><th>Usuario</th><th>Rol</th><th>Bloqueado hasta (UTC)</th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr><td>{{ u['id'] }}</td><td>{{ u['username'] }}</td><td>{{ u['role'] }}</td><td>{{ u['locked_until'] or '-' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2 class="h6 mt-4">Alertas de seguridad</h2>
+<table class="table table-sm bg-white">
+  <thead><tr><th>Fecha (UTC)</th><th>Usuario</th><th>Mensaje</th></tr></thead>
+  <tbody>
+  {% for a in alerts %}
+    <tr><td>{{ a['created_at'] }}</td><td>{{ a['username'] }}</td><td>{{ a['message'] }}</td></tr>
+  {% else %}
+    <tr><td colspan="3" class="text-muted">Sin alertas.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

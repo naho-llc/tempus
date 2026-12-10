@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h4 mb-3">Calendario</h1>
+{% for day, items in by_date.items() %}
+  <h2 class="h6 mt-3">{{ day }}</h2>
+  <ul class="list-group">
+  {% for t in items %}
+    <li class="list-group-item d-flex justify-content-between">
+      <span>{{ t['title'] }}</span><span class="badge text-bg-secondary">{{ t['priority'] }}</span>
+    </li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p class="text-muted">No hay tareas con fecha.</p>
+{% endfor %}
+{% endblock %}

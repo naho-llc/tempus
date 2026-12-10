@@ -1,0 +1,2 @@
+/* Estilos propios en archivo externo: la CSP bloquea estilos en linea (defensa contra XSS). */
+.navbar-tempus { background-color: #1f3864; }
